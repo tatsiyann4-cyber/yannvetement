@@ -1,0 +1,208 @@
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #eaf6ff 0%, #f5fff5 100%);
+    min-height: 100vh;
+    transition: background 0.4s;
+}
+header {
+    background: #020100;
+    color: #f2f2f2;
+    padding: 1.2em 2em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    border-bottom: 2px solid #0da40dfe;
+}
+nav button {
+    background: linear-gradient(90deg, #0da40d 60%, #44b215b5 100%);
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    padding: 0.7em 1.5em;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.2s;
+    box-shadow: 0 2px 8px rgba(13, 164, 13, 0.07);
+}
+nav button:hover {
+    background: linear-gradient(90deg, #44b215b5 40%, #0da40d 100%);
+    transform: scale(1.05);
+}
+main {
+    padding: 2em;
+    max-width: 1200px;
+    margin: auto;
+}
+#products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2em;
+    justify-content: center;
+}
+.product {
+    border: 1px solid #d0e6d0;
+    border-radius: 16px;
+    width: 220px;
+    padding: 1.2em 1em;
+    text-align: center;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(44, 178, 21, 0.07);
+    transition: box-shadow 0.3s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.6s both;
+}
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.product:hover {
+    box-shadow: 0 8px 24px rgba(44, 178, 21, 0.14);
+    transform: translateY(-5px) scale(1.04);
+    border-color: #44b215b5;
+}
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 0.7em;
+    transition: transform 0.3s;
+}
+.product:hover img {
+    transform: scale(1.07) rotate(-2deg);
+}
+.product h3 {
+    margin: 0.5em 0;
+    font-size: 1.1em;
+    color: #222;
+    font-weight: 600;
+}
+.product p {
+    font-size: 1em;
+    color: #0da40d;
+    font-weight: bold;
+    margin: 0.2em 0 0.8em 0;
+}
+.product button {
+    background: #0da40d;
+    color: #fff;
+    border: none;
+    padding: 0.6em 1.2em;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(13, 164, 13, 0.09);
+    transition: background 0.3s, transform 0.2s;
+}
+.product button:hover {
+    background: #44b215b5;
+    transform: scale(1.08);
+}
+#cart {
+    position: fixed;
+    top: 10%;
+    right: 5%;
+    background: #f7fff7;
+    border: 2px solid #44b215b5;
+    padding: 2em 2.2em;
+    border-radius: 18px;
+    box-shadow: 0 6px 32px rgba(44,178,21,0.18);
+    z-index: 100;
+    min-width: 270px;
+    transition: box-shadow 0.3s;
+    animation: fadeInCart 0.6s;
+}
+@keyframes fadeInCart {
+    0% { opacity: 0; transform: scale(0.8);}
+    100% { opacity: 1; transform: scale(1);}
+}
+#cart h2 {
+    margin-top: 0;
+    color: #44b215b5;
+}
+#cart ul {
+    margin: 1em 0;
+    padding-left: 1em;
+    font-size: 1em;
+}
+#cart-total {
+    font-weight: bold;
+    color: #0da40d;
+    font-size: 1.2em;
+    margin-top: 1em;
+}
+#cart button {
+    background: #ff4747;
+    color: #fff;
+    border: none;
+    padding: 0.5em 1em;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 1em;
+    font-size: 1em;
+    transition: background 0.3s, transform 0.2s;
+}
+#cart button:hover {
+    background: #e02626;
+    transform: scale(1.06);
+}
+.hidden {
+    display: none !important;
+}
+footer {
+    background: #2a2a2a;
+    color: #fff;
+    text-align: center;
+    padding: 1.2em 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 1em;
+    letter-spacing: 0.05em;
+    box-shadow: 0 -2px 8px rgba(44,178,21,0.07);
+}
+@media (max-width: 800px) {
+    main {
+        padding: 1em;
+    }
+    #products {
+        gap: 1em;
+    }
+    .product {
+        width: 48vw;
+        min-width: 140px;
+        padding: 1em 0.5em;
+    }
+    #cart {
+        right: 2vw;
+        top: 8vh;
+        min-width: 200px;
+        padding: 1em 1.2em;
+    }
+}
+@media (max-width: 500px) {
+    .product {
+        width: 95vw;
+        min-width: 120px;
+        margin: 0 auto;
+    }
+    #cart {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 0;
+        min-width: 90vw;
+        padding: 1.2em 0.4em;
+    }
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1em 0.7em;
+    }
+}
